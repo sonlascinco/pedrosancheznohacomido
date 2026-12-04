@@ -51,6 +51,7 @@ h1 small{display:block;font-size:.42em;color:#fff;-webkit-text-fill-color:#fff}
 .tb{background:#0f1726;border:1px solid var(--line);padding:6px;margin:14px 0}.tb div{display:flex;justify-content:space-between;padding:10px;font-size:15px}.tb div.d{opacity:.45}.tb b{color:var(--ok)}.tb .t{border-top:1px solid var(--line);color:#fff;font-weight:600}.tb .t b{color:var(--gold);font-size:19px}
 .acts{display:flex;gap:10px;flex-wrap:wrap}.acts .btn{flex:1 1 auto;justify-content:center;font-size:20px;padding:12px 16px}.acts .btn span{justify-content:center}.yel{background:linear-gradient(90deg,#fcd835,#e6b100)!important;color:#000!important;width:100%}
 input{width:100%;padding:14px;background:var(--panel);border:1px solid var(--gold);color:#fff;font:600 20px Outfit;margin:10px 0}
+.game .guy{left:10%;right:auto;bottom:16%;animation:bob 1.6s ease-in-out infinite}.game .guy::after{content:'';position:absolute;left:-70px;top:215px;width:290px;height:150px;background:#3a2416;border-top:6px solid var(--gold)}@keyframes bob{50%{transform:translateY(-6px)}}.ac{display:flex;gap:12px;align-items:center;padding:10px;border-bottom:1px solid var(--line)}.ac.off{opacity:.4}.ac span{font-size:26px}.ac b{display:block}.ac small{color:var(--mut)}
 @media(max-width:760px){.guy{display:none}.panel{top:70px;right:4vw;left:4vw;width:auto}.hud{position:relative;margin:640px 0 16px 16px}.coins{font-size:18px}.menu{padding-top:70px}}
 </style></head>
 <body><div id="app"></div>
@@ -67,12 +68,15 @@ const Q=[
 {p:"El lema de 2016: «No es…»",a:"…no.",w:["…sí.","…quizás.","…depende."]}
 ];
 const P2="¿De quién depende la Fiscalía? Pues ya está.";
+const GUY='<div class="guy"><div class="arm a"></div><div class="b"></div><div class="arm c"></div><div class="tie"></div><div class="pin">PSOE</div><div class="l"></div><div class="r"></div><div class="h"></div><div class="hair"></div><div class="gl"></div></div>';
 const $=s=>document.querySelector(s),app=$('#app');
 const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
-let store={bal:0,best:0,time:0,games:0};
+let store={bal:0,best:0,time:0,games:0,ach:{}};
 try{Object.assign(store,JSON.parse(localStorage.getItem('slc')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('slc',JSON.stringify(store))}catch(e){}};
+const ACH={first:['🎯','Primera frase','Acierta una frase sin usar comodines.'],perfect:['⭐','Sin fallos','Completa la Fase 1 sin cometer ningún fallo.'],fast:['⚡','Con prisa','Gana la partida completa en menos de 75 segundos.'],typist:['⌨️','Mecanógrafo','Supera la Fase 2 (BECATECLEO).'],win:['🏆','Victoria total','Gana una partida completa sin comodines.'],rich:['💰','Beca completa','Acumula 20 BECA$.'],vet:['🎖️','Veterano','Juega 5 partidas.'],loser:['🍽️','Sin comer','Pierde una partida con 3 fallos.']};
+function ach(id){if(!store.ach)store.ach={};if(store.ach[id])return;store.ach[id]=1;save();toast('🏆 Logro: '+ACH[id][1])}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
 let S,tmQ,tmT;
 const stop=()=>{clearInterval(tmQ);clearInterval(tmT)};
@@ -86,14 +90,14 @@ app.innerHTML=`<div class="scene"></div>
 <button class="btn sq f" id="how"><span>?</span></button><button class="btn sq f" id="rec"><span>🏆</span></button><button class="btn sq f" id="st"><span>▮▮▮</span></button></div>
 <div class="row"><button class="btn f" id="opt"><span><em>02</em>Opciones<b>➜</b></span></button></div>
 <div class="row"><button class="btn f" id="cre"><span><em>03</em>Créditos<b>➜</b></span></button></div></div>
-<div class="guy"><div class="arm a"></div><div class="b"></div><div class="arm c"></div><div class="tie"></div><div class="pin">PSOE</div><div class="l"></div><div class="r"></div><div class="h"></div><div class="hair"></div><div class="gl"></div></div>
+${GUY}
 <div class="side"><button id="sv">💾</button><button id="shr">⤴</button></div>`;
 $('#go').onclick=start;
 $('#how').onclick=()=>modal('Cómo se juega',`<p>Completa cada frase eligiendo el final correcto antes de que se acabe el tiempo. Tienes 3 fallos. Si superas los ${Q.length} niveles pasas a la Fase 2 (BECATECLEO): escribe la frase a contrarreloj.<br><br>Los comodines (50/50, llamada, público) ayudan, pero si los usas no ganas BECA$ ni récords.</p>`);
-$('#rec').onclick=()=>modal('Récords',`<p>Mejor puntuación: <b>${store.best}</b> / ${Q.length}<br>Mejor tiempo (partida completa): <b>${store.time?store.time.toFixed(2)+' s':'—'}</b><br>Partidas: <b>${store.games}</b></p>`);
+$('#rec').onclick=()=>{const k=Object.keys(ACH),n=k.filter(x=>store.ach&&store.ach[x]).length;modal('Logros ('+n+'/'+k.length+')',k.map(x=>`<div class="ac ${store.ach&&store.ach[x]?'':'off'}"><span>${store.ach&&store.ach[x]?ACH[x][0]:'🔒'}</span><div><b>${ACH[x][1]}</b><small>${ACH[x][2]}</small></div></div>`).join('')+`<p>Mejor tiempo (partida completa): <b>${store.time?store.time.toFixed(2)+' s':'—'}</b></p>`)};
 $('#st').onclick=()=>modal('Estadísticas',`<p>Saldo: <b>${store.bal} BECA$</b><br>Partidas jugadas: <b>${store.games}</b><br>Mejor puntuación: <b>${store.best}/${Q.length}</b></p>`);
-$('#opt').onclick=()=>modal('Opciones',`<p>Datos guardados en este navegador.</p><div class="acts"><button class="btn f" id="rs"><span>Borrar progreso</span></button></div>`,()=>{$('#rs').onclick=()=>{store={bal:0,best:0,time:0,games:0};save();menu();toast('Progreso borrado')}});
-$('#cre').onclick=()=>modal('Créditos',`<p>Son las Cinco: No He Comido — juego de parodia. Las frases son declaraciones públicas muy citadas; compruébalas antes de difundir el juego. Hecho con HTML + JavaScript.</p>`);
+$('#opt').onclick=()=>modal('Opciones',`<p>Datos guardados en este navegador.</p><div class="acts"><button class="btn f" id="rs"><span>Borrar progreso</span></button></div>`,()=>{$('#rs').onclick=()=>{store={bal:0,best:0,time:0,games:0,ach:{}};save();menu();toast('Progreso borrado')}});
+$('#cre').onclick=()=>modal('Créditos',`<p><b>Programación:</b> Claude (Anthropic)<br><b>Inspiración de la interfaz:</b> videojuegoanotop.at<br><br>Son las Cinco: No He Comido es un juego de parodia. Las frases son declaraciones públicas muy citadas; compruébalas antes de difundir el juego.</p>`);
 $('#sv').onclick=()=>{save();toast('Progreso guardado')};
 $('#shr').onclick=()=>{const t='Juego a «Son las Cinco: No He Comido». Mi saldo: '+store.bal+' BECA$';try{navigator.clipboard.writeText(t);toast('Texto copiado')}catch(e){toast(t)}};
 }
@@ -102,7 +106,7 @@ function modal(t,body,cb){const m=document.createElement('div');m.className='mod
 function start(){S={qs:sh(Q),i:0,f:0,s:0,cheat:false,ll:{h:0,c:0,p:0},t0:Date.now(),res:[]};ask()}
 function boxes(){return S.qs.map((_,k)=>`<i class="${S.res[k]==1?'ok':S.res[k]==0?'no':k==S.i?'cur':''}"></i>`).join('')}
 function ask(){stop();const q=S.qs[S.i];S.opts=sh([q.a,...q.w]);S.tq=15;
-app.innerHTML=`<div class="game"><div class="scene"></div><button class="exit" id="ex">⎋</button>
+app.innerHTML=`<div class="game"><div class="scene"></div><button class="exit" id="ex">⎋</button>${GUY}
 <div class="panel"><div class="who f">Sánchez</div><div class="q">${q.p}</div><div class="boxes">${boxes()}</div>
 <div class="fx"><span>${'✕'.repeat(S.f)}</span><div class="ring" id="tq">${S.tq}</div></div>
 ${S.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div>
@@ -119,11 +123,11 @@ tmQ=setInterval(()=>{S.tq--;$('#tq').textContent=S.tq;if(S.tq<=0)pick(-1)},1000)
 }
 function pick(k){stop();const q=S.qs[S.i];const bs=[...document.querySelectorAll('.opt')];bs.forEach(b=>{b.disabled=true;if(S.opts[b.dataset.k]==q.a)b.classList.add('ok')});
 const good=k>=0&&S.opts[k]==q.a;if(!good&&k>=0)bs[k].classList.add('bad');
-S.res[S.i]=good?1:0;if(good)S.s++;else S.f++;
+S.res[S.i]=good?1:0;if(good){S.s++;if(!S.cheat)ach('first')}else S.f++;
 setTimeout(()=>{if(S.f>=3)return end(false,false);S.i++;if(S.i>=S.qs.length)phase2();else ask()},900)}
 
 function phase2(){stop();S.p2=true;let t=30;
-app.innerHTML=`<div class="game"><div class="scene"></div><button class="exit" id="ex">⎋</button>
+app.innerHTML=`<div class="game"><div class="scene"></div><button class="exit" id="ex">⎋</button>${GUY}
 <div class="panel"><div class="who f">Fase 2 · BECATECLEO</div><div class="q">Escribe la frase exacta antes de que acabe el tiempo:</div>
 <p class="f" style="font-size:30px;margin:0">${P2}</p><input id="in" autocomplete="off" placeholder="Escribe aquí y pulsa Enter">
 <div class="fx"><span></span><div class="ring" id="tq">${t}</div></div><div class="acts"><button class="btn pri f" id="ok"><span>Enviar</span></button></div></div></div>`;
@@ -135,7 +139,7 @@ tmQ=setInterval(()=>{t--;$('#tq').textContent=t;if(t<=0){stop();fin(false)}},100
 
 function end(reachedP2,won){stop();const secs=(Date.now()-S.t0)/1000;
 const p1=S.cheat?0:S.s,p2=!S.cheat&&won?5:0,vic=!S.cheat&&won?10:0,tot=p1+p2+vic;
-if(!S.cheat){store.bal+=tot;store.games++;store.best=Math.max(store.best,S.s);if(won&&(!store.time||secs<store.time))store.time=secs;save()}
+if(!S.cheat){store.bal+=tot;store.games++;store.best=Math.max(store.best,S.s);if(won&&(!store.time||secs<store.time))store.time=secs;save();if(S.s==S.qs.length)ach('perfect');if(won&&secs<75)ach('fast');if(reachedP2&&won)ach('typist');if(won)ach('win');if(store.bal>=20)ach('rich');if(store.games>=5)ach('vet');if(S.f>=3)ach('loser')}
 const row=(n,tag,v,m,d)=>`<div class="${d?'d':''}"><span>${n} ${tag?`<small style="border:1px solid var(--line);padding:1px 6px;margin-left:6px">${tag}</small>`:''}</span><b>+${v} / ${m} BECA$</b></div>`;
 const m=document.createElement('div');m.className='modal';
 m.innerHTML=`<div class="box"><h2 class="f ${won?'w':''}">${won?'¡Victoria!':'Fin de partida'}</h2>
