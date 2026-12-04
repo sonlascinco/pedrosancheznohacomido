@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Son las Cinco: No He Comido</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--red:#e30613;--red2:#9b0a1a;--bg:#0b0f1a;--panel:#111827;--line:#2a3347;--txt:#f3f4f6;--mut:#8b94a7;--gold:#fcd835;--ok:#34d399;--bad:#ff6b6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--txt);font-family:Outfit,system-ui,sans-serif;overflow:hidden}
+.f{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase}
+#app{position:relative;height:100%;background:radial-gradient(ellipse at 75% 40%,#5a0a14 0%,#2a0810 40%,#0b0f1a 80%);overflow:auto}
+.scene{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 118px,#ffffff08 118px 120px),repeating-linear-gradient(0deg,#0000 0 58px,#ffffff08 58px 60px);pointer-events:none}
+.menu{position:relative;padding:6vh 6vw;max-width:900px}
+.bar{display:flex;gap:6px;margin-bottom:10px}.bar i{height:4px;width:60px;background:var(--red)}.bar i+i{width:20px;background:#666}
+h1{margin:0;font-size:clamp(46px,9vw,104px);line-height:.9;background:linear-gradient(#fff,#8b94a7);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 small{display:block;font-size:.42em;color:#fff;-webkit-text-fill-color:#fff}
+.tag{display:inline-block;margin:14px 0 26px;background:var(--red);padding:6px 22px;letter-spacing:.35em;font-size:22px;transform:skew(-10deg)}
+.row{display:flex;gap:8px;margin-bottom:10px;max-width:640px}
+.btn{flex:1;display:flex;align-items:center;gap:14px;padding:16px 22px;font-size:26px;color:var(--txt);background:#111a2bcc;border:1px solid var(--line);cursor:pointer;transform:skew(-8deg);text-align:left}
+.btn span{transform:skew(8deg);display:flex;gap:14px;width:100%;align-items:center}.btn em{font:600 14px Outfit;color:var(--gold)}.btn b{margin-left:auto;color:var(--gold)}
+.btn.pri{background:linear-gradient(90deg,var(--red),var(--red2));border-color:var(--gold)}
+.btn.sq{flex:0 0 66px;justify-content:center;color:var(--gold)}.btn.sq span{justify-content:center}
+.btn:hover{filter:brightness(1.25)}
+.coins{position:absolute;top:18px;right:18px;border:0;border-right:5px solid var(--gold);border-left:5px solid var(--gold);background:#0b0f1acc;padding:10px 24px;font-size:26px;color:var(--gold)}
+.side{position:absolute;right:18px;bottom:18px;display:flex;flex-direction:column;gap:12px}.side button{width:64px;height:64px;font-size:28px;background:#0d1626;color:#7cc4ff;border:0;border-left:4px solid var(--gold);cursor:pointer}
+.guy{position:absolute;right:16%;bottom:6%;width:150px;height:360px}
+.guy div{position:absolute}.h{left:35px;top:0;width:80px;height:90px;background:#e8b896}.hair{left:30px;top:-6px;width:90px;height:28px;background:#2b2b33}
+.gl{left:42px;top:38px;width:66px;height:16px;border:3px solid #123;background:#9cd8ff55}
+.b{left:15px;top:92px;width:120px;height:150px;background:#142447}.tie{left:68px;top:92px;width:16px;height:90px;background:var(--red)}
+.pin{left:26px;top:120px;width:34px;height:18px;background:var(--red);font:700 9px/18px Outfit;text-align:center;color:#fff}
+.l{left:25px;top:242px;width:42px;height:110px;background:#0d1a38}.r{left:83px;top:242px;width:42px;height:110px;background:#0d1a38}
+.arm{top:100px;width:30px;height:110px;background:#142447}.arm.a{left:-10px}.arm.c{left:130px}
+.game{position:relative;height:100%;min-height:560px}
+.exit{position:absolute;top:16px;left:16px;width:48px;height:48px;background:#0b0f1acc;color:#fff;border:0;font-size:22px;cursor:pointer;z-index:3}
+.panel{position:absolute;right:4vw;top:12%;width:min(640px,92vw);background:#1a1118e8;border-left:5px solid var(--red);padding:22px 28px;box-shadow:0 20px 60px #0008;z-index:2}
+.who{color:var(--gold);letter-spacing:.3em;font-size:22px}.q{font-size:26px;font-weight:600;margin:6px 0 16px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.boxes{display:flex;gap:8px;flex-wrap:wrap}.boxes i{width:38px;height:38px;border:2px solid var(--line);background:#ffffff0d}.boxes i.ok{background:var(--ok);border-color:var(--ok)}.boxes i.cur{border-color:var(--gold)}.boxes i.no{background:var(--bad);border-color:var(--bad)}
+.fx{display:flex;justify-content:space-between;align-items:center;margin:10px 0 16px;color:var(--bad);font-size:34px;letter-spacing:12px}
+.fx .ring{width:52px;height:52px;border:3px solid var(--gold);border-radius:50%;color:#fff;font:800 22px/46px 'Barlow Condensed';text-align:center;letter-spacing:0}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:16px 26px;background:var(--panel);color:var(--txt);border:1px solid var(--line);font:600 20px Outfit;cursor:pointer;transform:skew(-6deg)}
+.opt:hover:not(:disabled){border-color:var(--gold)}.opt.ok{background:#065f46}.opt.bad{background:#7f1d1d}.opt.gone{visibility:hidden}
+.hud{position:absolute;left:16px;bottom:16px;display:flex;gap:0;z-index:2;flex-wrap:wrap}
+.tt{background:#0b0f1ae6;border-left:5px solid var(--gold);padding:10px 20px;color:var(--mut);letter-spacing:.2em;font-size:13px}.tt b{display:block;color:#fff;font:800 38px 'Barlow Condensed';letter-spacing:0}
+.ll{background:#0b0f1ae6;border-left:5px solid #3b9dff;padding:10px;max-width:420px}.ll div{display:flex;gap:8px}
+.ll button{flex:1;background:#13203a;color:#7cc4ff;border:1px solid var(--line);padding:10px 8px;font:700 12px Outfit;cursor:pointer}.ll button:disabled{opacity:.35}
+.ll p{margin:8px 0 0;color:var(--gold);font-size:12px;font-weight:600}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--gold);color:#000;padding:10px 18px;font-weight:600;z-index:9}
+.modal{position:absolute;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:5;padding:16px}
+.box{width:min(560px,100%);background:var(--bg);border:1px solid var(--line);border-left:6px solid var(--red);padding:26px;max-height:92%;overflow:auto}
+.box h2{margin:0 0 8px;font-size:52px;color:var(--bad)}.box h2.w{color:var(--ok)}.box p{color:#cbd5e1;margin:6px 0 16px}
+.tb{background:#0f1726;border:1px solid var(--line);padding:6px;margin:14px 0}.tb div{display:flex;justify-content:space-between;padding:10px;font-size:15px}.tb div.d{opacity:.45}.tb b{color:var(--ok)}.tb .t{border-top:1px solid var(--line);color:#fff;font-weight:600}.tb .t b{color:var(--gold);font-size:19px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}.acts .btn{flex:1 1 auto;justify-content:center;font-size:20px;padding:12px 16px}.acts .btn span{justify-content:center}.yel{background:linear-gradient(90deg,#fcd835,#e6b100)!important;color:#000!important;width:100%}
+input{width:100%;padding:14px;background:var(--panel);border:1px solid var(--gold);color:#fff;font:600 20px Outfit;margin:10px 0}
+@media(max-width:760px){.guy{display:none}.panel{top:70px;right:4vw;left:4vw;width:auto}.hud{position:relative;margin:640px 0 16px 16px}.coins{font-size:18px}.menu{padding-top:70px}}
+</style></head>
+<body><div id="app"></div>
+<script>
+// ====== FRASES (todas atribuidas a declaraciones públicas muy citadas; añade más al array) ======
+const Q=[
+{p:"«¿La Fiscalía de quién depende, del Gobierno?»",a:"…Pues ya está.",w:["…Es autónoma, claro.","…De la ley, sin más.","…Ni idea, pregunte a Justicia."]},
+{p:"«Con Bildu no vamos a pactar…»",a:"…y si quiere lo digo 20 veces.",w:["…ni en esta ni en otra vida.","…salvo en Navarra.","…se lo firmo ante notario."]},
+{p:"«No dormiría por las noches con…»",a:"…Podemos en el Gobierno.",w:["…el móvil encendido.","…tres ministros de Hacienda.","…Vox en la oposición."]},
+{p:"«Si necesitan más recursos…»",a:"…que los pidan.",w:["…que los busquen.","…que esperen a enero.","…que se los den en Bruselas."]},
+{p:"«Soy un hombre profundamente…»",a:"…enamorado de mi mujer.",w:["…cansado de la política.","…orgulloso de España.","…agradecido a mi partido."]},
+{p:"«Saldremos…»",a:"…más fuertes.",w:["…adelante, pase lo que pase.","…de esta vacunados.","…en la foto."]},
+{p:"«Necesito parar y…»",a:"…reflexionar.",w:["…comer algo.","…tomar aire.","…llamar a Ferraz."]},
+{p:"El lema de 2016: «No es…»",a:"…no.",w:["…sí.","…quizás.","…depende."]}
+];
+const P2="¿De quién depende la Fiscalía? Pues ya está.";
+const $=s=>document.querySelector(s),app=$('#app');
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+let store={bal:0,best:0,time:0,games:0};
+try{Object.assign(store,JSON.parse(localStorage.getItem('slc')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('slc',JSON.stringify(store))}catch(e){}};
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+let S,tmQ,tmT;
+const stop=()=>{clearInterval(tmQ);clearInterval(tmT)};
+
+function menu(){stop();
+app.innerHTML=`<div class="scene"></div>
+<div class="coins f">$ ${store.bal} BECA$</div>
+<div class="menu"><div class="bar"><i></i><i></i></div>
+<h1 class="f">Son las Cinco<small>No he comido</small></h1><div class="tag f">El videojuego</div>
+<div class="row"><button class="btn pri f" id="go"><span><em>01</em>Un jugador<b>➜</b></span></button>
+<button class="btn sq f" id="how"><span>?</span></button><button class="btn sq f" id="rec"><span>🏆</span></button><button class="btn sq f" id="st"><span>▮▮▮</span></button></div>
+<div class="row"><button class="btn f" id="opt"><span><em>02</em>Opciones<b>➜</b></span></button></div>
+<div class="row"><button class="btn f" id="cre"><span><em>03</em>Créditos<b>➜</b></span></button></div></div>
+<div class="guy"><div class="arm a"></div><div class="b"></div><div class="arm c"></div><div class="tie"></div><div class="pin">PSOE</div><div class="l"></div><div class="r"></div><div class="h"></div><div class="hair"></div><div class="gl"></div></div>
+<div class="side"><button id="sv">💾</button><button id="shr">⤴</button></div>`;
+$('#go').onclick=start;
+$('#how').onclick=()=>modal('Cómo se juega',`<p>Completa cada frase eligiendo el final correcto antes de que se acabe el tiempo. Tienes 3 fallos. Si superas los ${Q.length} niveles pasas a la Fase 2 (BECATECLEO): escribe la frase a contrarreloj.<br><br>Los comodines (50/50, llamada, público) ayudan, pero si los usas no ganas BECA$ ni récords.</p>`);
+$('#rec').onclick=()=>modal('Récords',`<p>Mejor puntuación: <b>${store.best}</b> / ${Q.length}<br>Mejor tiempo (partida completa): <b>${store.time?store.time.toFixed(2)+' s':'—'}</b><br>Partidas: <b>${store.games}</b></p>`);
+$('#st').onclick=()=>modal('Estadísticas',`<p>Saldo: <b>${store.bal} BECA$</b><br>Partidas jugadas: <b>${store.games}</b><br>Mejor puntuación: <b>${store.best}/${Q.length}</b></p>`);
+$('#opt').onclick=()=>modal('Opciones',`<p>Datos guardados en este navegador.</p><div class="acts"><button class="btn f" id="rs"><span>Borrar progreso</span></button></div>`,()=>{$('#rs').onclick=()=>{store={bal:0,best:0,time:0,games:0};save();menu();toast('Progreso borrado')}});
+$('#cre').onclick=()=>modal('Créditos',`<p>Son las Cinco: No He Comido — juego de parodia. Las frases son declaraciones públicas muy citadas; compruébalas antes de difundir el juego. Hecho con HTML + JavaScript.</p>`);
+$('#sv').onclick=()=>{save();toast('Progreso guardado')};
+$('#shr').onclick=()=>{const t='Juego a «Son las Cinco: No He Comido». Mi saldo: '+store.bal+' BECA$';try{navigator.clipboard.writeText(t);toast('Texto copiado')}catch(e){toast(t)}};
+}
+function modal(t,body,cb){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="box"><h2 class="f" style="color:#fff;font-size:40px">${t}</h2>${body}<div class="acts"><button class="btn f" id="cl"><span>Cerrar</span></button></div></div>`;app.appendChild(m);$('#cl').onclick=()=>m.remove();cb&&cb()}
+
+function start(){S={qs:sh(Q),i:0,f:0,s:0,cheat:false,ll:{h:0,c:0,p:0},t0:Date.now(),res:[]};ask()}
+function boxes(){return S.qs.map((_,k)=>`<i class="${S.res[k]==1?'ok':S.res[k]==0?'no':k==S.i?'cur':''}"></i>`).join('')}
+function ask(){stop();const q=S.qs[S.i];S.opts=sh([q.a,...q.w]);S.tq=15;
+app.innerHTML=`<div class="game"><div class="scene"></div><button class="exit" id="ex">⎋</button>
+<div class="panel"><div class="who f">Sánchez</div><div class="q">${q.p}</div><div class="boxes">${boxes()}</div>
+<div class="fx"><span>${'✕'.repeat(S.f)}</span><div class="ring" id="tq">${S.tq}</div></div>
+${S.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div>
+<div class="hud"><div class="tt f">TIEMPO TOTAL<b id="tt">0.00 s</b></div>
+<div class="ll"><div><button id="h5" ${S.ll.h?'disabled':''}>50/50</button><button id="hc" ${S.ll.c?'disabled':''}>📞 LLAMADA</button><button id="hp" ${S.ll.p?'disabled':''}>👥 PÚBLICO</button></div>
+<p id="msg">⚠ Si usas comodines, no se guardará ni ganarás BECA$ ni logros.</p></div></div></div>`;
+$('#ex').onclick=menu;
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+$('#h5').onclick=()=>{S.cheat=S.ll.h=1;$('#h5').disabled=true;const q=S.qs[S.i];let n=0;sh([...document.querySelectorAll('.opt')]).forEach(b=>{if(S.opts[b.dataset.k]!=q.a&&n<2){b.classList.add('gone');b.disabled=true;n++}})};
+$('#hc').onclick=()=>{S.cheat=S.ll.c=1;$('#hc').disabled=true;const q=S.qs[S.i];const r=Math.random()<.75?q.a:sh(q.w)[0];$('#msg').textContent='📞 Tu asesor de Ferraz: «Yo diría… '+r+'»'};
+$('#hp').onclick=()=>{S.cheat=S.ll.p=1;$('#hp').disabled=true;const q=S.qs[S.i];let c=45+Math.random()*30|0,rest=100-c,o=S.opts.map(x=>x==q.a?c:0);const w=S.opts.map((x,k)=>x==q.a?0:Math.random()+.2),sw=w.reduce((a,b)=>a+b,0);let used=0;S.opts.forEach((x,k)=>{if(x!=q.a){o[k]=Math.round(w[k]/sw*rest);used+=o[k]}});const ix=S.opts.indexOf(q.a);o[ix]+=rest-used;$('#msg').textContent='👥 Público: '+o.map((v,k)=>String.fromCharCode(65+k)+' '+v+'%').join(' · ')};
+tmT=setInterval(()=>{$('#tt').textContent=((Date.now()-S.t0)/1000).toFixed(2)+' s'},100);
+tmQ=setInterval(()=>{S.tq--;$('#tq').textContent=S.tq;if(S.tq<=0)pick(-1)},1000);
+}
+function pick(k){stop();const q=S.qs[S.i];const bs=[...document.querySelectorAll('.opt')];bs.forEach(b=>{b.disabled=true;if(S.opts[b.dataset.k]==q.a)b.classList.add('ok')});
+const good=k>=0&&S.opts[k]==q.a;if(!good&&k>=0)bs[k].classList.add('bad');
+S.res[S.i]=good?1:0;if(good)S.s++;else S.f++;
+setTimeout(()=>{if(S.f>=3)return end(false,false);S.i++;if(S.i>=S.qs.length)phase2();else ask()},900)}
+
+function phase2(){stop();S.p2=true;let t=30;
+app.innerHTML=`<div class="game"><div class="scene"></div><button class="exit" id="ex">⎋</button>
+<div class="panel"><div class="who f">Fase 2 · BECATECLEO</div><div class="q">Escribe la frase exacta antes de que acabe el tiempo:</div>
+<p class="f" style="font-size:30px;margin:0">${P2}</p><input id="in" autocomplete="off" placeholder="Escribe aquí y pulsa Enter">
+<div class="fx"><span></span><div class="ring" id="tq">${t}</div></div><div class="acts"><button class="btn pri f" id="ok"><span>Enviar</span></button></div></div></div>`;
+$('#ex').onclick=menu;$('#in').focus();
+const fin=w=>end(true,w);
+$('#ok').onclick=()=>{stop();fin(norm($('#in').value)==norm(P2))};
+$('#in').onkeydown=e=>{if(e.key=='Enter')$('#ok').click()};
+tmQ=setInterval(()=>{t--;$('#tq').textContent=t;if(t<=0){stop();fin(false)}},1000)}
+
+function end(reachedP2,won){stop();const secs=(Date.now()-S.t0)/1000;
+const p1=S.cheat?0:S.s,p2=!S.cheat&&won?5:0,vic=!S.cheat&&won?10:0,tot=p1+p2+vic;
+if(!S.cheat){store.bal+=tot;store.games++;store.best=Math.max(store.best,S.s);if(won&&(!store.time||secs<store.time))store.time=secs;save()}
+const row=(n,tag,v,m,d)=>`<div class="${d?'d':''}"><span>${n} ${tag?`<small style="border:1px solid var(--line);padding:1px 6px;margin-left:6px">${tag}</small>`:''}</span><b>+${v} / ${m} BECA$</b></div>`;
+const m=document.createElement('div');m.className='modal';
+m.innerHTML=`<div class="box"><h2 class="f ${won?'w':''}">${won?'¡Victoria!':'Fin de partida'}</h2>
+<p>${won?'Has completado todas las frases.':`Has cometido ${S.f} fallos.`} Niveles completados: ${S.s} / ${S.qs.length}.${S.cheat?' <b style="color:var(--gold)">(Comodines usados: no se guarda.)</b>':''}</p>
+<div class="tb"><div style="color:var(--mut);letter-spacing:.15em;font-size:12px">DESGLOSE DE BECA$</div>
+${row('Fase 1 · Quiz ('+p1+'/'+S.qs.length+' aciertos)','',p1,S.qs.length,false)}
+${row('Fase 2 · BECATECLEO',reachedP2?(won?'Superada':'Fallada'):'No alcanzada',p2,5,!reachedP2)}
+${row('Victoria final',won&&!S.cheat?'Conseguida':'No conseguida',vic,10,!won)}
+<div class="t"><span>GANADO EN ESTA PARTIDA</span><b>+${tot} BECA$</b></div>
+<div style="color:var(--mut)"><span>TU SALDO AHORA</span><b style="float:right;color:var(--gold)">${store.bal} BECA$</b></div></div>
+<div class="acts"><button class="btn pri f" id="rt"><span>Reintentar</span></button><button class="btn f" id="mn"><span>Volver al menú</span></button></div></div>`;
+app.appendChild(m);$('#rt').onclick=start;$('#mn').onclick=menu}
+menu();
+</script></body></html>
