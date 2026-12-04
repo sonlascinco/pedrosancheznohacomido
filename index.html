@@ -51,7 +51,7 @@ h1 small{display:block;font-size:.42em;color:#fff;-webkit-text-fill-color:#fff}
 .tb{background:#0f1726;border:1px solid var(--line);padding:6px;margin:14px 0}.tb div{display:flex;justify-content:space-between;padding:10px;font-size:15px}.tb div.d{opacity:.45}.tb b{color:var(--ok)}.tb .t{border-top:1px solid var(--line);color:#fff;font-weight:600}.tb .t b{color:var(--gold);font-size:19px}
 .acts{display:flex;gap:10px;flex-wrap:wrap}.acts .btn{flex:1 1 auto;justify-content:center;font-size:20px;padding:12px 16px}.acts .btn span{justify-content:center}.yel{background:linear-gradient(90deg,#fcd835,#e6b100)!important;color:#000!important;width:100%}
 input{width:100%;padding:14px;background:var(--panel);border:1px solid var(--gold);color:#fff;font:600 20px Outfit;margin:10px 0}
-.game .guy{left:10%;right:auto;bottom:16%;animation:bob 1.6s ease-in-out infinite}.game .guy::after{content:'';position:absolute;left:-70px;top:215px;width:290px;height:150px;background:#3a2416;border-top:6px solid var(--gold)}@keyframes bob{50%{transform:translateY(-6px)}}.ac{display:flex;gap:12px;align-items:center;padding:10px;border-bottom:1px solid var(--line)}.ac.off{opacity:.4}.ac span{font-size:26px}.ac b{display:block}.ac small{color:var(--mut)}
+.game .guy{left:10%;right:auto;bottom:16%;animation:bob 1.6s ease-in-out infinite}.game .guy::after{content:'';position:absolute;left:-70px;top:215px;width:290px;height:150px;background:#3a2416;border-top:6px solid var(--gold)}@keyframes bob{50%{transform:translateY(-6px)}}.dance{transform-origin:50% 100%;animation:dance .6s ease-in-out infinite}@keyframes dance{0%{transform:translateY(0) rotate(-6deg)}25%{transform:translateY(-22px) rotate(0)}50%{transform:translateY(0) rotate(6deg)}75%{transform:translateY(-22px) rotate(0)}100%{transform:translateY(0) rotate(-6deg)}}.dance .arm{transform-origin:50% 0;animation:wave .6s ease-in-out infinite alternate}.dance .arm.c{animation-direction:alternate-reverse}@keyframes wave{from{transform:rotate(-70deg)}to{transform:rotate(70deg)}}.dance .l,.dance .r{transform-origin:50% 0;animation:leg .6s ease-in-out infinite alternate}.dance .r{animation-direction:alternate-reverse}@keyframes leg{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}.ac{display:flex;gap:12px;align-items:center;padding:10px;border-bottom:1px solid var(--line)}.ac.off{opacity:.4}.ac span{font-size:26px}.ac b{display:block}.ac small{color:var(--mut)}
 @media(max-width:760px){.guy{display:none}.panel{top:70px;right:4vw;left:4vw;width:auto}.hud{position:relative;margin:640px 0 16px 16px}.coins{font-size:18px}.menu{padding-top:70px}}
 </style></head>
 <body><div id="app"></div>
@@ -86,18 +86,18 @@ app.innerHTML=`<div class="scene"></div>
 <div class="coins f">$ ${store.bal} BECA$</div>
 <div class="menu"><div class="bar"><i></i><i></i></div>
 <h1 class="f">Son las Cinco<small>No he comido</small></h1><div class="tag f">El videojuego</div>
-<div class="row"><button class="btn pri f" id="go"><span><em>01</em>Un jugador<b>➜</b></span></button>
+<div class="row"><button class="btn pri f" id="go"><span><em>01</em>Jugar<b>➜</b></span></button>
 <button class="btn sq f" id="how"><span>?</span></button><button class="btn sq f" id="rec"><span>🏆</span></button><button class="btn sq f" id="st"><span>▮▮▮</span></button></div>
 <div class="row"><button class="btn f" id="opt"><span><em>02</em>Opciones<b>➜</b></span></button></div>
 <div class="row"><button class="btn f" id="cre"><span><em>03</em>Créditos<b>➜</b></span></button></div></div>
-${GUY}
+${GUY.replace('class="guy"','class="guy dance"')}
 <div class="side"><button id="sv">💾</button><button id="shr">⤴</button></div>`;
 $('#go').onclick=start;
 $('#how').onclick=()=>modal('Cómo se juega',`<p>Completa cada frase eligiendo el final correcto antes de que se acabe el tiempo. Tienes 3 fallos. Si superas los ${Q.length} niveles pasas a la Fase 2 (BECATECLEO): escribe la frase a contrarreloj.<br><br>Los comodines (50/50, llamada, público) ayudan, pero si los usas no ganas BECA$ ni récords.</p>`);
 $('#rec').onclick=()=>{const k=Object.keys(ACH),n=k.filter(x=>store.ach&&store.ach[x]).length;modal('Logros ('+n+'/'+k.length+')',k.map(x=>`<div class="ac ${store.ach&&store.ach[x]?'':'off'}"><span>${store.ach&&store.ach[x]?ACH[x][0]:'🔒'}</span><div><b>${ACH[x][1]}</b><small>${ACH[x][2]}</small></div></div>`).join('')+`<p>Mejor tiempo (partida completa): <b>${store.time?store.time.toFixed(2)+' s':'—'}</b></p>`)};
 $('#st').onclick=()=>modal('Estadísticas',`<p>Saldo: <b>${store.bal} BECA$</b><br>Partidas jugadas: <b>${store.games}</b><br>Mejor puntuación: <b>${store.best}/${Q.length}</b></p>`);
 $('#opt').onclick=()=>modal('Opciones',`<p>Datos guardados en este navegador.</p><div class="acts"><button class="btn f" id="rs"><span>Borrar progreso</span></button></div>`,()=>{$('#rs').onclick=()=>{store={bal:0,best:0,time:0,games:0,ach:{}};save();menu();toast('Progreso borrado')}});
-$('#cre').onclick=()=>modal('Créditos',`<p><b>Programación:</b> Claude (Anthropic)<br><b>Inspiración de la interfaz:</b> videojuegoanotop.at<br><br>Son las Cinco: No He Comido es un juego de parodia. Las frases son declaraciones públicas muy citadas; compruébalas antes de difundir el juego.</p>`);
+$('#cre').onclick=()=>modal('Créditos',`<p><b>Programación:</b> Claude (Anthropic)<br><b>Jugabilidad e inspiración de la interfaz:</b> videojuegoanotop.at<br><br>Son las Cinco: No He Comido es un juego de parodia. Las frases son declaraciones públicas muy citadas; compruébalas antes de difundir el juego.</p>`);
 $('#sv').onclick=()=>{save();toast('Progreso guardado')};
 $('#shr').onclick=()=>{const t='Juego a «Son las Cinco: No He Comido». Mi saldo: '+store.bal+' BECA$';try{navigator.clipboard.writeText(t);toast('Texto copiado')}catch(e){toast(t)}};
 }
